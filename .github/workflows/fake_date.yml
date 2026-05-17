@@ -1,0 +1,19 @@
+name: Fake Commit Date
+on:
+  push:
+    branches:
+      - main
+jobs:
+  backdate:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+    - name: Change last commit date
+      run: |
+        git config --global user.name "dophat2838"
+        git config --global user.email "dophat2838@gmail.com"
+        git commit --amend --no-edit --date="2026-05-01T10:00:00"
+        git push origin main --force
